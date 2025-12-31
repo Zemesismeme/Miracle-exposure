@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHER SYNC :: MIRACLE EMMANUEL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --flame-1: #ff3c00;
+            --flame-2: #ff6a00;
+            --flame-3: #ff9500;
+            --ember-dark: #1a0a0a;
+            --ember-light: #2a1515;
+            --electric-blue: #00f3ff;
+            --neon-purple: #c724ff;
+            --glow-text: #fff5d6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--ember-dark);
+            color: #fff;
+            font-family: 'Exo 2', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 60, 0, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 106, 0, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, #0a0505 0%, #1a0a0a 100%);
+        }
+        
+        /* Fiery background animation */
+        .fire-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .fire-particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--flame-1), transparent);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: floatFire 15s infinite linear;
+        }
+        
+        @keyframes floatFire {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Header with aggressive styling */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, transparent, var(--flame-1), transparent) 1;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, var(--flame-1), var(--flame-3));
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 25px var(--flame-1);
+            animation: pulseGlow 2s infinite alternate;
+        }
+        
+        .logo-icon::after {
+            content: "Ξ";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--glow-text);
+            text-shadow: 0 0 10px var(--flame-3);
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 28px;
+            background: linear-gradient(45deg, var(--flame-1), var(--flame-3), var(--electric-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .user-badge {
+            background: linear-gradient(45deg, var(--ember-light), #331111);
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--flame-1);
+            box-shadow: 0 0 15px rgba(255, 60, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .user-badge i {
+            color: var(--flame-3);
+            font-size: 18px;
+        }
+        
+        /* Hero section with fiery effect */
+        .hero {
+            margin: 60px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        
+        .hero-title .miracle-text {
+            background: linear-gradient(45deg, var(--flame-1), #ffd700, var(--flame-3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+            text-shadow: 0 0 30px rgba(255, 60, 0, 0.5);
+            animation: textFlicker 3s infinite alternate;
+        }
+        
+        .hero-title .eth-text {
+            color: var(--electric-blue);
+            text-shadow: 0 0 20px var(--electric-blue);
+            position: relative;
+        }
+        
+        .hero-title .eth-text::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+        }
+        
+        @keyframes textFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 
+                    0 0 5px var(--flame-3),
+                    0 0 10px var(--flame-2),
+                    0 0 15px var(--flame-1),
+                    0 0 20px var(--flame-1);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #ddd;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Brazil Flags Section - Fiery Style */
+        .brazil-section {
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .brazil-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--flame-3);
+            text-shadow: 0 0 10px rgba(255, 60, 0, 0.5);
+            position: relative;
+        }
+        
+        .brazil-title::before, .brazil-title::after {
+            content: "⚡";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--electric-blue);
+        }
+        
+        .brazil-title::before {
+            left: 25%;
+        }
+        
+        .brazil-title::after {
+            right: 25%;
+        }
+        
+        .brazil-flags {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .brazil-flag {
+            width: 160px;
+            height: 110px;
+            background: linear-gradient(0deg, #009c3b 33%, #ffdf00 33%, #ffdf00 66%, #002776 66%);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transition: transform 0.5s, box-shadow 0.5s;
+            overflow: hidden;
+            border: 2px solid var(--flame-3);
+        }
+        
+        .brazil-flag:hover {
+            transform: translateY(-10px) rotateX(10deg);
+            box-shadow: 0 15px 30px rgba(255, 60, 0, 0.4), 0 0 30px rgba(255, 223, 0, 0.3);
+        }
+        
+        .brazil-flag::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: #002776;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .brazil-flag::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: #ffdf00;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            z-index: 2;
+        }
+        
+        .flag-fire {
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(0deg, var(--flame-1), transparent);
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .brazil-flag:hover .flag-fire {
+            opacity: 0.7;
+        }
+        
+        /* Connection Panel - Aggressive Design */
+        .connection-panel {
+            background: linear-gradient(145deg, rgba(42, 21, 21, 0.9), rgba(26, 10, 10, 0.9));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid var(--flame-1);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.7),
+                inset 0 0 20px rgba(255, 60, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .connection-panel::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--flame-1), var(--electric-blue), var(--neon-purple), var(--flame-3));
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0.8;
+            }
+        }
+        
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--electric-blue);
+            text-align: center;
+            text-shadow: 0 0 15px var(--electric-blue);
+            position: relative;
+        }
+        
+        .panel-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--flame-1), transparent);
+        }
+        
+        .sync-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .step {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 4px solid var(--flame-1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--electric-blue);
+            box-shadow: 0 10px 20px rgba(255, 60, 0, 0.2);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--flame-1), var(--flame-3));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--glow-text);
+            box-shadow: 0 0 15px var(--flame-1);
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--flame-3);
+            margin-bottom: 20px;
+        }
+        
+        .step h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--glow-text);
+        }
+        
+        /* Main Connect Button */
+        .connect-button {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: linear-gradient(45deg, var(--flame-1), var(--flame-2), var(--flame-1));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 60, 0, 0.4);
+            z-index: 1;
+        }
+        
+        .connect-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 60, 0, 0.6), 0 0 30px rgba(255, 60, 0, 0.4);
+        }
+        
+        .connect-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .connect-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .connect-button:hover::before {
+            left: 100%;
+        }
+        
+        .connect-button i {
+            margin-right: 15px;
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Status indicator */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .status-dot {
+            width: 15px;
+            height: 15px;
+            background-color: var(--flame-1);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--flame-1);
+            animation: statusPulse 1.5s infinite;
+        }
+        
+        @keyframes statusPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Congratulations Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+        
+        .popup {
+            background: linear-gradient(145deg, rgba(26, 10, 10, 0.95), rgba(42, 21, 21, 0.95));
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            width: 90%;
+            border: 2px solid var(--flame-1);
+            box-shadow: 0 0 50px var(--flame-1), inset 0 0 30px rgba(255, 60, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        /* CUSTOM BACKGROUND IMAGE FOR POPUP - YOUR IMAGE INTEGRATED */
+        .popup::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imghippo.com/files/vxL7429pKg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.35; /* Adjusted for better text readability */
+            z-index: -1;
+            border-radius: 20px;
+            filter: brightness(0.8) contrast(1.2);
+        }
+        
+        /* Dark overlay to ensure text readability */
+        .popup::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 5, 5, 0.88); /* Dark overlay for contrast */
+            z-index: -1;
+            border-radius: 20px;
+        }
+        
+        .popup::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--flame-1), var(--electric-blue), var(--neon-purple));
+            z-index: 1;
+        }
+        
+        .popup-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffd700, var(--flame-3), #ff9500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+        
+        .popup-subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--glow-text);
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .offer-card {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 106, 0, 0.2));
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #ffd700;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .offer-card::before {
+            content: "🔥";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .offer-card::after {
+            content: "⚡";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .offer-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .popup-buttons {
+            display: flex;
+     
